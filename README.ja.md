@@ -2,13 +2,16 @@
 
 <p align="center"><img src="docs/images/app-icon.png" alt="Keifu QuickLook app icon" width="128"></p>
 
+<p align="center">
+  <a href="README.md">English</a> · <b>日本語</b>
+</p>
+
 
 - macOS の Quick Look で [keifu](https://github.com/taisukey/keifu) の系譜ファイルを見るための拡張
 - Finder で `.keifu.json` を選んでスペースキーを押すだけで、アプリを開かずに系譜が見える
 - 顔は3つ、パネルの中で切り替える： **Chart**（系譜図）・**Table**（ノードと辺の一覧）・**Cards**（ノードごとのカード）
 - 通常の `.json` は従来どおりテキストのプレビュー
 - 描画は拡張プロセス内のネイティブ描画のみ（AppKit のみ、WebKit なし、通信なし、追跡なし）
-- 英語の README： [README.md](README.md)
 - 一家の棚： [taisukey.github.io](https://taisukey.github.io/)
 
 <p align="center">

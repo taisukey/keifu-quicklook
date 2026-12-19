@@ -2,13 +2,16 @@
 
 <p align="center"><img src="docs/images/app-icon.png" alt="Keifu QuickLook app icon" width="128"></p>
 
+<p align="center">
+  <b>English</b> · <a href="README.ja.md">日本語</a>
+</p>
+
 
 - Quick Look preview for [keifu](https://github.com/taisukey/keifu) lineage files on macOS
 - Select a `.keifu.json` file in Finder, press Space, and see the lineage — no app to open
 - Three faces, switched in the panel: **Chart** (lineage graph) · **Table** (nodes and edges) · **Cards** (one card per node)
 - Plain `.json` files keep a plain text preview, as before
 - Everything is drawn natively in the extension process (AppKit only, no WebKit, no network, no tracking)
-- Japanese README: [README.ja.md](README.ja.md)
 - The family shelf: [taisukey.github.io](https://taisukey.github.io/)
 
 <p align="center">
