@@ -1,0 +1,1001 @@
+{
+ "nodes": [
+  {
+   "id": "n0",
+   "label": "Part 0",
+   "kind": "assembly"
+  },
+  {
+   "id": "n1",
+   "label": "Part 1",
+   "kind": "part"
+  },
+  {
+   "id": "n2",
+   "label": "Part 2",
+   "kind": "part"
+  },
+  {
+   "id": "n3",
+   "label": "Part 3",
+   "kind": "part"
+  },
+  {
+   "id": "n4",
+   "label": "Part 4",
+   "kind": "part"
+  },
+  {
+   "id": "n5",
+   "label": "Part 5",
+   "kind": "part"
+  },
+  {
+   "id": "n6",
+   "label": "Part 6",
+   "kind": "part"
+  },
+  {
+   "id": "n7",
+   "label": "Part 7",
+   "kind": "part"
+  },
+  {
+   "id": "n8",
+   "label": "Part 8",
+   "kind": "part"
+  },
+  {
+   "id": "n9",
+   "label": "Part 9",
+   "kind": "part"
+  },
+  {
+   "id": "n10",
+   "label": "Part 10",
+   "kind": "assembly"
+  },
+  {
+   "id": "n11",
+   "label": "Part 11",
+   "kind": "part"
+  },
+  {
+   "id": "n12",
+   "label": "Part 12",
+   "kind": "part"
+  },
+  {
+   "id": "n13",
+   "label": "Part 13",
+   "kind": "part"
+  },
+  {
+   "id": "n14",
+   "label": "Part 14",
+   "kind": "part"
+  },
+  {
+   "id": "n15",
+   "label": "Part 15",
+   "kind": "part"
+  },
+  {
+   "id": "n16",
+   "label": "Part 16",
+   "kind": "part"
+  },
+  {
+   "id": "n17",
+   "label": "Part 17",
+   "kind": "part"
+  },
+  {
+   "id": "n18",
+   "label": "Part 18",
+   "kind": "part"
+  },
+  {
+   "id": "n19",
+   "label": "Part 19",
+   "kind": "part"
+  },
+  {
+   "id": "n20",
+   "label": "Part 20",
+   "kind": "assembly"
+  },
+  {
+   "id": "n21",
+   "label": "Part 21",
+   "kind": "part"
+  },
+  {
+   "id": "n22",
+   "label": "Part 22",
+   "kind": "part"
+  },
+  {
+   "id": "n23",
+   "label": "Part 23",
+   "kind": "part"
+  },
+  {
+   "id": "n24",
+   "label": "Part 24",
+   "kind": "part"
+  },
+  {
+   "id": "n25",
+   "label": "Part 25",
+   "kind": "part"
+  },
+  {
+   "id": "n26",
+   "label": "Part 26",
+   "kind": "part"
+  },
+  {
+   "id": "n27",
+   "label": "Part 27",
+   "kind": "part"
+  },
+  {
+   "id": "n28",
+   "label": "Part 28",
+   "kind": "part"
+  },
+  {
+   "id": "n29",
+   "label": "Part 29",
+   "kind": "part"
+  },
+  {
+   "id": "n30",
+   "label": "Part 30",
+   "kind": "assembly"
+  },
+  {
+   "id": "n31",
+   "label": "Part 31",
+   "kind": "part"
+  },
+  {
+   "id": "n32",
+   "label": "Part 32",
+   "kind": "part"
+  },
+  {
+   "id": "n33",
+   "label": "Part 33",
+   "kind": "part"
+  },
+  {
+   "id": "n34",
+   "label": "Part 34",
+   "kind": "part"
+  },
+  {
+   "id": "n35",
+   "label": "Part 35",
+   "kind": "part"
+  },
+  {
+   "id": "n36",
+   "label": "Part 36",
+   "kind": "part"
+  },
+  {
+   "id": "n37",
+   "label": "Part 37",
+   "kind": "part"
+  },
+  {
+   "id": "n38",
+   "label": "Part 38",
+   "kind": "part"
+  },
+  {
+   "id": "n39",
+   "label": "Part 39",
+   "kind": "part"
+  },
+  {
+   "id": "n40",
+   "label": "Part 40",
+   "kind": "assembly"
+  },
+  {
+   "id": "n41",
+   "label": "Part 41",
+   "kind": "part"
+  },
+  {
+   "id": "n42",
+   "label": "Part 42",
+   "kind": "part"
+  },
+  {
+   "id": "n43",
+   "label": "Part 43",
+   "kind": "part"
+  },
+  {
+   "id": "n44",
+   "label": "Part 44",
+   "kind": "part"
+  },
+  {
+   "id": "n45",
+   "label": "Part 45",
+   "kind": "part"
+  },
+  {
+   "id": "n46",
+   "label": "Part 46",
+   "kind": "part"
+  },
+  {
+   "id": "n47",
+   "label": "Part 47",
+   "kind": "part"
+  },
+  {
+   "id": "n48",
+   "label": "Part 48",
+   "kind": "part"
+  },
+  {
+   "id": "n49",
+   "label": "Part 49",
+   "kind": "part"
+  },
+  {
+   "id": "n50",
+   "label": "Part 50",
+   "kind": "assembly"
+  },
+  {
+   "id": "n51",
+   "label": "Part 51",
+   "kind": "part"
+  },
+  {
+   "id": "n52",
+   "label": "Part 52",
+   "kind": "part"
+  },
+  {
+   "id": "n53",
+   "label": "Part 53",
+   "kind": "part"
+  },
+  {
+   "id": "n54",
+   "label": "Part 54",
+   "kind": "part"
+  },
+  {
+   "id": "n55",
+   "label": "Part 55",
+   "kind": "part"
+  },
+  {
+   "id": "n56",
+   "label": "Part 56",
+   "kind": "part"
+  },
+  {
+   "id": "n57",
+   "label": "Part 57",
+   "kind": "part"
+  },
+  {
+   "id": "n58",
+   "label": "Part 58",
+   "kind": "part"
+  },
+  {
+   "id": "n59",
+   "label": "Part 59",
+   "kind": "part"
+  },
+  {
+   "id": "n60",
+   "label": "Part 60",
+   "kind": "assembly"
+  },
+  {
+   "id": "n61",
+   "label": "Part 61",
+   "kind": "part"
+  },
+  {
+   "id": "n62",
+   "label": "Part 62",
+   "kind": "part"
+  },
+  {
+   "id": "n63",
+   "label": "Part 63",
+   "kind": "part"
+  },
+  {
+   "id": "n64",
+   "label": "Part 64",
+   "kind": "part"
+  },
+  {
+   "id": "n65",
+   "label": "Part 65",
+   "kind": "part"
+  },
+  {
+   "id": "n66",
+   "label": "Part 66",
+   "kind": "part"
+  },
+  {
+   "id": "n67",
+   "label": "Part 67",
+   "kind": "part"
+  },
+  {
+   "id": "n68",
+   "label": "Part 68",
+   "kind": "part"
+  },
+  {
+   "id": "n69",
+   "label": "Part 69",
+   "kind": "part"
+  },
+  {
+   "id": "n70",
+   "label": "Part 70",
+   "kind": "assembly"
+  },
+  {
+   "id": "n71",
+   "label": "Part 71",
+   "kind": "part"
+  },
+  {
+   "id": "n72",
+   "label": "Part 72",
+   "kind": "part"
+  },
+  {
+   "id": "n73",
+   "label": "Part 73",
+   "kind": "part"
+  },
+  {
+   "id": "n74",
+   "label": "Part 74",
+   "kind": "part"
+  },
+  {
+   "id": "n75",
+   "label": "Part 75",
+   "kind": "part"
+  },
+  {
+   "id": "n76",
+   "label": "Part 76",
+   "kind": "part"
+  },
+  {
+   "id": "n77",
+   "label": "Part 77",
+   "kind": "part"
+  },
+  {
+   "id": "n78",
+   "label": "Part 78",
+   "kind": "part"
+  },
+  {
+   "id": "n79",
+   "label": "Part 79",
+   "kind": "part"
+  },
+  {
+   "id": "n80",
+   "label": "Part 80",
+   "kind": "assembly"
+  },
+  {
+   "id": "n81",
+   "label": "Part 81",
+   "kind": "part"
+  },
+  {
+   "id": "n82",
+   "label": "Part 82",
+   "kind": "part"
+  },
+  {
+   "id": "n83",
+   "label": "Part 83",
+   "kind": "part"
+  },
+  {
+   "id": "n84",
+   "label": "Part 84",
+   "kind": "part"
+  },
+  {
+   "id": "n85",
+   "label": "Part 85",
+   "kind": "part"
+  },
+  {
+   "id": "n86",
+   "label": "Part 86",
+   "kind": "part"
+  },
+  {
+   "id": "n87",
+   "label": "Part 87",
+   "kind": "part"
+  },
+  {
+   "id": "n88",
+   "label": "Part 88",
+   "kind": "part"
+  },
+  {
+   "id": "n89",
+   "label": "Part 89",
+   "kind": "part"
+  },
+  {
+   "id": "n90",
+   "label": "Part 90",
+   "kind": "assembly"
+  },
+  {
+   "id": "n91",
+   "label": "Part 91",
+   "kind": "part"
+  },
+  {
+   "id": "n92",
+   "label": "Part 92",
+   "kind": "part"
+  },
+  {
+   "id": "n93",
+   "label": "Part 93",
+   "kind": "part"
+  },
+  {
+   "id": "n94",
+   "label": "Part 94",
+   "kind": "part"
+  },
+  {
+   "id": "n95",
+   "label": "Part 95",
+   "kind": "part"
+  },
+  {
+   "id": "n96",
+   "label": "Part 96",
+   "kind": "part"
+  },
+  {
+   "id": "n97",
+   "label": "Part 97",
+   "kind": "part"
+  },
+  {
+   "id": "n98",
+   "label": "Part 98",
+   "kind": "part"
+  },
+  {
+   "id": "n99",
+   "label": "Part 99",
+   "kind": "part"
+  }
+ ],
+ "edges": [
+  {
+   "from": "n0",
+   "to": "n1",
+   "qty": 1
+  },
+  {
+   "from": "n1",
+   "to": "n2",
+   "qty": 2
+  },
+  {
+   "from": "n2",
+   "to": "n3",
+   "qty": 3
+  },
+  {
+   "from": "n3",
+   "to": "n4",
+   "qty": 1
+  },
+  {
+   "from": "n4",
+   "to": "n5",
+   "qty": 2
+  },
+  {
+   "from": "n5",
+   "to": "n6",
+   "qty": 3
+  },
+  {
+   "from": "n6",
+   "to": "n7",
+   "qty": 1
+  },
+  {
+   "from": "n7",
+   "to": "n8",
+   "qty": 2
+  },
+  {
+   "from": "n8",
+   "to": "n9",
+   "qty": 3
+  },
+  {
+   "from": "n9",
+   "to": "n10",
+   "qty": 1
+  },
+  {
+   "from": "n10",
+   "to": "n11",
+   "qty": 2
+  },
+  {
+   "from": "n11",
+   "to": "n12",
+   "qty": 3
+  },
+  {
+   "from": "n12",
+   "to": "n13",
+   "qty": 1
+  },
+  {
+   "from": "n13",
+   "to": "n14",
+   "qty": 2
+  },
+  {
+   "from": "n14",
+   "to": "n15",
+   "qty": 3
+  },
+  {
+   "from": "n15",
+   "to": "n16",
+   "qty": 1
+  },
+  {
+   "from": "n16",
+   "to": "n17",
+   "qty": 2
+  },
+  {
+   "from": "n17",
+   "to": "n18",
+   "qty": 3
+  },
+  {
+   "from": "n18",
+   "to": "n19",
+   "qty": 1
+  },
+  {
+   "from": "n19",
+   "to": "n20",
+   "qty": 2
+  },
+  {
+   "from": "n20",
+   "to": "n21",
+   "qty": 3
+  },
+  {
+   "from": "n21",
+   "to": "n22",
+   "qty": 1
+  },
+  {
+   "from": "n22",
+   "to": "n23",
+   "qty": 2
+  },
+  {
+   "from": "n23",
+   "to": "n24",
+   "qty": 3
+  },
+  {
+   "from": "n24",
+   "to": "n25",
+   "qty": 1
+  },
+  {
+   "from": "n25",
+   "to": "n26",
+   "qty": 2
+  },
+  {
+   "from": "n26",
+   "to": "n27",
+   "qty": 3
+  },
+  {
+   "from": "n27",
+   "to": "n28",
+   "qty": 1
+  },
+  {
+   "from": "n28",
+   "to": "n29",
+   "qty": 2
+  },
+  {
+   "from": "n29",
+   "to": "n30",
+   "qty": 3
+  },
+  {
+   "from": "n30",
+   "to": "n31",
+   "qty": 1
+  },
+  {
+   "from": "n31",
+   "to": "n32",
+   "qty": 2
+  },
+  {
+   "from": "n32",
+   "to": "n33",
+   "qty": 3
+  },
+  {
+   "from": "n33",
+   "to": "n34",
+   "qty": 1
+  },
+  {
+   "from": "n34",
+   "to": "n35",
+   "qty": 2
+  },
+  {
+   "from": "n35",
+   "to": "n36",
+   "qty": 3
+  },
+  {
+   "from": "n36",
+   "to": "n37",
+   "qty": 1
+  },
+  {
+   "from": "n37",
+   "to": "n38",
+   "qty": 2
+  },
+  {
+   "from": "n38",
+   "to": "n39",
+   "qty": 3
+  },
+  {
+   "from": "n39",
+   "to": "n40",
+   "qty": 1
+  },
+  {
+   "from": "n40",
+   "to": "n41",
+   "qty": 2
+  },
+  {
+   "from": "n41",
+   "to": "n42",
+   "qty": 3
+  },
+  {
+   "from": "n42",
+   "to": "n43",
+   "qty": 1
+  },
+  {
+   "from": "n43",
+   "to": "n44",
+   "qty": 2
+  },
+  {
+   "from": "n44",
+   "to": "n45",
+   "qty": 3
+  },
+  {
+   "from": "n45",
+   "to": "n46",
+   "qty": 1
+  },
+  {
+   "from": "n46",
+   "to": "n47",
+   "qty": 2
+  },
+  {
+   "from": "n47",
+   "to": "n48",
+   "qty": 3
+  },
+  {
+   "from": "n48",
+   "to": "n49",
+   "qty": 1
+  },
+  {
+   "from": "n49",
+   "to": "n50",
+   "qty": 2
+  },
+  {
+   "from": "n50",
+   "to": "n51",
+   "qty": 3
+  },
+  {
+   "from": "n51",
+   "to": "n52",
+   "qty": 1
+  },
+  {
+   "from": "n52",
+   "to": "n53",
+   "qty": 2
+  },
+  {
+   "from": "n53",
+   "to": "n54",
+   "qty": 3
+  },
+  {
+   "from": "n54",
+   "to": "n55",
+   "qty": 1
+  },
+  {
+   "from": "n55",
+   "to": "n56",
+   "qty": 2
+  },
+  {
+   "from": "n56",
+   "to": "n57",
+   "qty": 3
+  },
+  {
+   "from": "n57",
+   "to": "n58",
+   "qty": 1
+  },
+  {
+   "from": "n58",
+   "to": "n59",
+   "qty": 2
+  },
+  {
+   "from": "n59",
+   "to": "n60",
+   "qty": 3
+  },
+  {
+   "from": "n60",
+   "to": "n61",
+   "qty": 1
+  },
+  {
+   "from": "n61",
+   "to": "n62",
+   "qty": 2
+  },
+  {
+   "from": "n62",
+   "to": "n63",
+   "qty": 3
+  },
+  {
+   "from": "n63",
+   "to": "n64",
+   "qty": 1
+  },
+  {
+   "from": "n64",
+   "to": "n65",
+   "qty": 2
+  },
+  {
+   "from": "n65",
+   "to": "n66",
+   "qty": 3
+  },
+  {
+   "from": "n66",
+   "to": "n67",
+   "qty": 1
+  },
+  {
+   "from": "n67",
+   "to": "n68",
+   "qty": 2
+  },
+  {
+   "from": "n68",
+   "to": "n69",
+   "qty": 3
+  },
+  {
+   "from": "n69",
+   "to": "n70",
+   "qty": 1
+  },
+  {
+   "from": "n70",
+   "to": "n71",
+   "qty": 2
+  },
+  {
+   "from": "n71",
+   "to": "n72",
+   "qty": 3
+  },
+  {
+   "from": "n72",
+   "to": "n73",
+   "qty": 1
+  },
+  {
+   "from": "n73",
+   "to": "n74",
+   "qty": 2
+  },
+  {
+   "from": "n74",
+   "to": "n75",
+   "qty": 3
+  },
+  {
+   "from": "n75",
+   "to": "n76",
+   "qty": 1
+  },
+  {
+   "from": "n76",
+   "to": "n77",
+   "qty": 2
+  },
+  {
+   "from": "n77",
+   "to": "n78",
+   "qty": 3
+  },
+  {
+   "from": "n78",
+   "to": "n79",
+   "qty": 1
+  },
+  {
+   "from": "n79",
+   "to": "n80",
+   "qty": 2
+  },
+  {
+   "from": "n80",
+   "to": "n81",
+   "qty": 3
+  },
+  {
+   "from": "n81",
+   "to": "n82",
+   "qty": 1
+  },
+  {
+   "from": "n82",
+   "to": "n83",
+   "qty": 2
+  },
+  {
+   "from": "n83",
+   "to": "n84",
+   "qty": 3
+  },
+  {
+   "from": "n84",
+   "to": "n85",
+   "qty": 1
+  },
+  {
+   "from": "n85",
+   "to": "n86",
+   "qty": 2
+  },
+  {
+   "from": "n86",
+   "to": "n87",
+   "qty": 3
+  },
+  {
+   "from": "n87",
+   "to": "n88",
+   "qty": 1
+  },
+  {
+   "from": "n88",
+   "to": "n89",
+   "qty": 2
+  },
+  {
+   "from": "n89",
+   "to": "n90",
+   "qty": 3
+  },
+  {
+   "from": "n90",
+   "to": "n91",
+   "qty": 1
+  },
+  {
+   "from": "n91",
+   "to": "n92",
+   "qty": 2
+  },
+  {
+   "from": "n92",
+   "to": "n93",
+   "qty": 3
+  },
+  {
+   "from": "n93",
+   "to": "n94",
+   "qty": 1
+  },
+  {
+   "from": "n94",
+   "to": "n95",
+   "qty": 2
+  },
+  {
+   "from": "n95",
+   "to": "n96",
+   "qty": 3
+  },
+  {
+   "from": "n96",
+   "to": "n97",
+   "qty": 1
+  },
+  {
+   "from": "n97",
+   "to": "n98",
+   "qty": 2
+  },
+  {
+   "from": "n98",
+   "to": "n99",
+   "qty": 3
+  }
+ ]
+}

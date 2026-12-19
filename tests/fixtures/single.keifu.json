@@ -1,0 +1,10 @@
+{
+ "nodes": [
+  {
+   "id": "a",
+   "label": "Only One",
+   "kind": "part"
+  }
+ ],
+ "edges": []
+}

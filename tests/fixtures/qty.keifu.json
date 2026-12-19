@@ -1,0 +1,95 @@
+{
+ "nodes": [
+  {
+   "id": "a",
+   "label": "A",
+   "kind": "part"
+  },
+  {
+   "id": "b",
+   "label": "B",
+   "kind": "part"
+  },
+  {
+   "id": "c",
+   "label": "C",
+   "kind": "part"
+  },
+  {
+   "id": "d",
+   "label": "D",
+   "kind": "part"
+  },
+  {
+   "id": "e",
+   "label": "E",
+   "kind": "part"
+  },
+  {
+   "id": "f",
+   "label": "F",
+   "kind": "part"
+  },
+  {
+   "id": "g",
+   "label": "G",
+   "kind": "part"
+  },
+  {
+   "id": "h",
+   "label": "H",
+   "kind": "part"
+  },
+  {
+   "id": "i",
+   "label": "I",
+   "kind": "part"
+  }
+ ],
+ "edges": [
+  {
+   "from": "a",
+   "to": "b"
+  },
+  {
+   "from": "a",
+   "to": "c",
+   "qty": 0
+  },
+  {
+   "from": "a",
+   "to": "d",
+   "qty": 1
+  },
+  {
+   "from": "a",
+   "to": "e",
+   "qty": 2.5
+  },
+  {
+   "from": "a",
+   "to": "f",
+   "qty": "3"
+  },
+  {
+   "from": "a",
+   "to": "g",
+   "qty": "abc"
+  },
+  {
+   "from": "a",
+   "to": "h",
+   "qty": -1
+  },
+  {
+   "from": "a",
+   "to": "i",
+   "missing": true
+  },
+  {
+   "from": "b",
+   "to": "c",
+   "label": "spare"
+  }
+ ]
+}

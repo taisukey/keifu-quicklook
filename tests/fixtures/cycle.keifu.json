@@ -1,0 +1,33 @@
+{
+ "nodes": [
+  {
+   "id": "a",
+   "label": "a",
+   "kind": "part"
+  },
+  {
+   "id": "b",
+   "label": "b",
+   "kind": "part"
+  },
+  {
+   "id": "c",
+   "label": "c",
+   "kind": "part"
+  }
+ ],
+ "edges": [
+  {
+   "from": "a",
+   "to": "b"
+  },
+  {
+   "from": "b",
+   "to": "c"
+  },
+  {
+   "from": "c",
+   "to": "a"
+  }
+ ]
+}
