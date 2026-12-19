@@ -6,6 +6,12 @@
 - 通常の `.json` は従来どおりテキストのプレビュー
 - 描画は拡張プロセス内のネイティブ描画のみ（AppKit のみ、WebKit なし、通信なし、追跡なし）
 
+<p align="center">
+<img src="docs/images/quicklook-chart.png" alt="Chart の顔 — Quick Look パネルに系譜図" width="32%">
+<img src="docs/images/quicklook-table.png" alt="Table の顔 — Quick Look パネルにノードと辺の一覧" width="32%">
+<img src="docs/images/quicklook-cards.png" alt="Cards の顔 — Quick Look パネルにノードごとのカード" width="32%">
+</p>
+
 ## 動作環境
 
 - macOS 14 以降

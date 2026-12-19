@@ -6,6 +6,12 @@
 - Plain `.json` files keep a plain text preview, as before
 - Everything is drawn natively in the extension process (AppKit only, no WebKit, no network, no tracking)
 
+<p align="center">
+<img src="docs/images/quicklook-chart.png" alt="Chart face — the lineage graph in the Quick Look panel" width="32%">
+<img src="docs/images/quicklook-table.png" alt="Table face — nodes and edges listed in the Quick Look panel" width="32%">
+<img src="docs/images/quicklook-cards.png" alt="Cards face — one card per node in the Quick Look panel" width="32%">
+</p>
+
 ## Requirements
 
 - macOS 14 or later
