@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    {"id":"eng","label":"Engine","kind":"assembly","group":"powertrain","day":0},
+    {"id":"cyl","label":"Cylinder","kind":"part","group":"powertrain","day":0},
+    {"id":"pst","label":"Piston","kind":"part","group":"powertrain","day":1},
+    {"id":"rng","label":"Ring","kind":"part","group":"powertrain","day":1}
+  ],
+  "edges": [
+    {"from":"eng","to":"cyl","qty":1},
+    {"from":"eng","to":"pst","qty":1},
+    {"from":"pst","to":"rng","qty":2}
+  ],
+  "events": [
+    {"day":0,"title":"Engine defined"},
+    {"day":1,"title":"Piston and rings added"}
+  ]
+}
