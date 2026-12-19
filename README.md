@@ -5,6 +5,8 @@
 - Three faces, switched in the panel: **Chart** (lineage graph) · **Table** (nodes and edges) · **Cards** (one card per node)
 - Plain `.json` files keep a plain text preview, as before
 - Everything is drawn natively in the extension process (AppKit only, no WebKit, no network, no tracking)
+- Japanese README: [README.ja.md](README.ja.md)
+- The family shelf: [taisukey.github.io](https://taisukey.github.io/)
 
 <p align="center">
 <img src="docs/images/quicklook-chart.png" alt="Chart face — the lineage graph in the Quick Look panel" width="32%">
@@ -48,6 +50,24 @@
 - Very deep graphs are laid out to a clamped depth; cyclic data cannot hang the preview, though back edges in a cycle may cross the chart
 - Node fields beyond `id` / `label` / `kind` (such as `group`, `day`, `meta`) are accepted but not rendered
 - Preview only — no Finder thumbnail is provided
+
+## Where it comes from
+
+- Began as the viewer underneath [chatmap](https://github.com/taisukey/chatmap), a Muse skill that maps chat threads
+- Extracted as a standalone component on 2026-11-26, and later moved into a repository of its own: [keifu](https://github.com/taisukey/keifu)
+- Draws anything with nodes and edges — a bill of materials, a site tree, a family tree — and chatmap keeps using it from here
+
+## The family
+
+- One grammar, a renderer for each role:
+- [keifu](https://github.com/taisukey/keifu) — 2D in the browser, to read
+- [keifu-3d](https://github.com/taisukey/keifu-3d) — 3D, to look at
+- [keifu-tui](https://github.com/taisukey/keifu-tui) — the terminal, to check from a shell
+- [keifu-mcp](https://github.com/taisukey/keifu-mcp) — MCP, for agents to ask the lineage
+- [ohgi](https://github.com/taisukey/ohgi) — sunburst / icicle views of the same trees
+- [holon](https://github.com/taisukey/holon) — tree exploration where every part can become the whole
+- keifu-quicklook — Quick Look in Finder, to glance (this repository)
+- One grammar. Many small tools. The data passes between them unchanged.
 
 ## License
 

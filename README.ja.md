@@ -5,6 +5,8 @@
 - 顔は3つ、パネルの中で切り替える： **Chart**（系譜図）・**Table**（ノードと辺の一覧）・**Cards**（ノードごとのカード）
 - 通常の `.json` は従来どおりテキストのプレビュー
 - 描画は拡張プロセス内のネイティブ描画のみ（AppKit のみ、WebKit なし、通信なし、追跡なし）
+- 英語の README： [README.md](README.md)
+- 一家の棚： [taisukey.github.io](https://taisukey.github.io/)
 
 <p align="center">
 <img src="docs/images/quicklook-chart.png" alt="Chart の顔 — Quick Look パネルに系譜図" width="32%">
@@ -48,6 +50,24 @@
 - 非常に深いグラフは深さを抑えて並べる。循環するデータでもプレビューは止まらないが、循環の戻り辺は図を横切ることがある
 - ノードの `id` / `label` / `kind` 以外の項目（`group`、`day`、`meta` 等）は受け入れるが描画しない
 - プレビューのみで、Finder のサムネイルは提供しない
+
+## 出自
+
+- chatmap（チャットのスレッドを地図にする Muse スキル）の下で動くビューアとして始まりました
+- 2026-11-26 に独立した部品として切り出され、後に [keifu](https://github.com/taisukey/keifu) 自身の置き場所へ移りました
+- ノードとエッジで書けるものなら何でも描きます — 部品表、サイトの木、家系図 —。chatmap は今もここから使っています
+
+## 家族
+
+- 文法は1つ、役割ごとに描く道具が1つずつ：
+- [keifu](https://github.com/taisukey/keifu) — ブラウザで 2D、読むため
+- [keifu-3d](https://github.com/taisukey/keifu-3d) — 3D、眺めるため
+- [keifu-tui](https://github.com/taisukey/keifu-tui) — ターミナル、シェルから確かめるため
+- [keifu-mcp](https://github.com/taisukey/keifu-mcp) — MCP、エージェントが系譜へ質問するため
+- [ohgi](https://github.com/taisukey/ohgi) — 同じ木のサンバースト／アイシクル表示
+- [holon](https://github.com/taisukey/holon) — どの部品も全体にして潜れるツリー探索
+- keifu-quicklook — Finder の Quick Look、ひと目で見るため（この置き場所）
+- 文法は1つ。道具は小さく、それぞれ1つの仕事。データはそのまま渡ります。
 
 ## ライセンス
 
