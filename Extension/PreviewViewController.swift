@@ -114,15 +114,21 @@ class PreviewViewController: NSViewController, QLPreviewingController {
         install(scroll)
     }
 
+    private func showText(data: Data, truncated: Bool, name: String) {
+        // Decode UTF-8 first, then UTF-16 (some editors write JSON
+        // that way), then lossy UTF-8 so a file never shows blank.
+        var text = String(data: data, encoding: .utf8)
+            ?? String(data: data, encoding: .utf16)
+            ?? String(decoding: data, as: UTF8.self)
+        if truncated { text += "\n…" }
+        installText(text)
+        debugLog("text view: \(name) (\(data.count) bytes)")
+    }
+
     private func prepareTextPreview(at url: URL, completionHandler handler: @escaping (Error?) -> Void) {
         do {
             let (data, truncated) = try readCapped(url, limit: 8 * 1024 * 1024)
-            // Lossy decode: a non-UTF-8 file shows replacement
-            // characters instead of a blank panel.
-            var text = String(data: data, encoding: .utf8) ?? String(decoding: data, as: UTF8.self)
-            if truncated { text += "\n…" }
-            installText(text)
-            debugLog("text view: \(url.lastPathComponent) (\(data.count) bytes)")
+            showText(data: data, truncated: truncated, name: url.lastPathComponent)
             handler(nil)
         } catch {
             // An error return makes the panel show the error text as
@@ -142,8 +148,11 @@ class PreviewViewController: NSViewController, QLPreviewingController {
             // goes to the text path instead of being parsed whole.
             let (data, truncated) = try readCapped(url, limit: 8 * 1024 * 1024)
             if truncated {
+                // Reuse the bytes already read; do not re-read the
+                // file for the fallback.
                 debugLog("keifu too large, falling back to text: \(url.lastPathComponent)")
-                prepareTextPreview(at: url, completionHandler: handler)
+                showText(data: data, truncated: true, name: url.lastPathComponent)
+                handler(nil)
                 return
             }
             guard let parsed = KeifuChartView.parse(data: data) else {

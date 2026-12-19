@@ -107,9 +107,9 @@ final class KeifuChartView: NSView {
                               kind: (n["kind"] as? String) ?? ""))
         }
         guard !nodes.isEmpty else { return nil }
-        // Totals count what the file states (dictionary entries),
+        // Totals count what the file states (raw array elements),
         // so the truncation note never undercounts its input.
-        let totalNodes = rawNodes.count
+        let totalNodes = rawNodeList.count
         if nodes.count > maxNodes { nodes = Array(nodes.prefix(maxNodes)) }
         let kept = Set(nodes.map { $0.id })
 
@@ -117,7 +117,7 @@ final class KeifuChartView: NSView {
         var totalEdges = 0
         if let rawEdgeList = dict["edges"] as? [Any] {
             let rawEdges = rawEdgeList.compactMap { $0 as? [String: Any] }
-            totalEdges = rawEdges.count
+            totalEdges = rawEdgeList.count
             for e in rawEdges {
                 guard let f = e["from"] as? String, let t = e["to"] as? String,
                       kept.contains(f), kept.contains(t), f != t else { continue }
@@ -211,19 +211,25 @@ final class KeifuChartView: NSView {
     override var isFlipped: Bool { true }
     override var intrinsicContentSize: NSSize { contentSize }
 
-    // Title and optional note, shared by the three faces.
-    static func drawHeading(title: String, note: String?, margin: CGFloat) {
-        let titleAttrs: [NSAttributedString.Key: Any] = [
+    // Title and optional note, shared by the three faces. Both are
+    // drawn in a truncating rect: a very long file name must not
+    // spill past the canvas.
+    static func drawHeading(title: String, note: String?, margin: CGFloat, width: CGFloat) {
+        let para = NSMutableParagraphStyle()
+        para.lineBreakMode = .byTruncatingTail
+        var titleAttrs: [NSAttributedString.Key: Any] = [
             .font: NSFont.systemFont(ofSize: 15, weight: .bold),
             .foregroundColor: NSColor.labelColor,
         ]
-        (title as NSString).draw(at: NSPoint(x: margin, y: margin - 6), withAttributes: titleAttrs)
+        titleAttrs[.paragraphStyle] = para
+        (title as NSString).draw(in: NSRect(x: margin, y: margin - 6, width: width - margin * 2, height: 20), withAttributes: titleAttrs)
         if let note = note {
-            let noteAttrs: [NSAttributedString.Key: Any] = [
+            var noteAttrs: [NSAttributedString.Key: Any] = [
                 .font: NSFont.systemFont(ofSize: 10.5),
                 .foregroundColor: NSColor.secondaryLabelColor,
             ]
-            (note as NSString).draw(at: NSPoint(x: margin, y: margin + 16), withAttributes: noteAttrs)
+            noteAttrs[.paragraphStyle] = para
+            (note as NSString).draw(in: NSRect(x: margin, y: margin + 16, width: width - margin * 2, height: 14), withAttributes: noteAttrs)
         }
     }
 
@@ -231,7 +237,7 @@ final class KeifuChartView: NSView {
         NSColor.textBackgroundColor.setFill()
         bounds.fill()
 
-        Self.drawHeading(title: title, note: note, margin: Self.margin)
+        Self.drawHeading(title: title, note: note, margin: Self.margin, width: bounds.width)
 
         // Edges under the boxes.
         let edgeColor = NSColor.tertiaryLabelColor
@@ -378,18 +384,13 @@ final class KeifuTableView: NSView {
         let dark = NSColor.labelColor
         let mid = NSColor.secondaryLabelColor
         let faint = NSColor.separatorColor
-        let titleAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 15, weight: .bold), .foregroundColor: dark]
         let sectionAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 12.5, weight: .bold), .foregroundColor: NSColor.secondaryLabelColor]
         let headAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 10.5, weight: .semibold), .foregroundColor: mid]
         let cellAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 12.5), .foregroundColor: dark]
         let subAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 11.5), .foregroundColor: mid]
         let monoAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.monospacedSystemFont(ofSize: 11.5, weight: .regular), .foregroundColor: mid]
 
-        (title as NSString).draw(at: NSPoint(x: Self.margin, y: Self.margin - 6), withAttributes: titleAttrs)
-        if let note = note {
-            let noteAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 10.5), .foregroundColor: mid]
-            (note as NSString).draw(at: NSPoint(x: Self.margin, y: Self.margin + 16), withAttributes: noteAttrs)
-        }
+        KeifuChartView.drawHeading(title: title, note: note, margin: Self.margin, width: Self.width)
         let x1 = Self.width - Self.margin
         var y = Self.margin + Self.titleH
 
@@ -410,21 +411,25 @@ final class KeifuTableView: NSView {
         }
 
         y += 16
-        // Edges section. Columns: From | To | Qty (endpoints shown by label).
-        // Qty cell: a number as stated, "?" for the missing-qty
-        // grammar, blank when the edge states no qty (core behaviour).
+        // Edges section. Columns: From | To | Qty | Label (endpoints
+        // shown by label). Qty cell: a number as stated, "?" for the
+        // missing-qty grammar, blank when the edge states no qty
+        // (core behaviour). The edge label gets its own column so
+        // this face drops no field the chart face shows.
         ("Edges (\(edges.count))" as NSString).draw(at: NSPoint(x: Self.margin, y: y), withAttributes: sectionAttrs)
         y += Self.sectionHeadH
-        text("FROM", x: Self.margin, y: y, w: 230, attrs: headAttrs)
-        text("TO", x: Self.margin + 246, y: y, w: 230, attrs: headAttrs)
-        text("QTY", x: Self.margin + 492, y: y, w: 60, attrs: headAttrs)
+        text("FROM", x: Self.margin, y: y, w: 190, attrs: headAttrs)
+        text("TO", x: Self.margin + 206, y: y, w: 190, attrs: headAttrs)
+        text("QTY", x: Self.margin + 412, y: y, w: 50, attrs: headAttrs)
+        text("LABEL", x: Self.margin + 478, y: y, w: 170, attrs: headAttrs)
         y += Self.colHeadH
         line(x0: Self.margin, x1: x1, y: y, color: mid, width: 1)
         for e in edges {
             let qtyText = e.missing ? "?" : (e.qty.map { KeifuChartView.formatQty($0) } ?? "")
-            text(labelOf[e.from] ?? e.from, x: Self.margin, y: y + 4, w: 230, attrs: cellAttrs)
-            text(labelOf[e.to] ?? e.to, x: Self.margin + 246, y: y + 4, w: 230, attrs: cellAttrs)
-            text(qtyText, x: Self.margin + 492, y: y + 4, w: 60, attrs: cellAttrs)
+            text(labelOf[e.from] ?? e.from, x: Self.margin, y: y + 4, w: 190, attrs: cellAttrs)
+            text(labelOf[e.to] ?? e.to, x: Self.margin + 206, y: y + 4, w: 190, attrs: cellAttrs)
+            text(qtyText, x: Self.margin + 412, y: y + 4, w: 50, attrs: cellAttrs)
+            text(e.label ?? "", x: Self.margin + 478, y: y + 5, w: 170, attrs: subAttrs)
             y += Self.rowH
             line(x0: Self.margin, x1: x1, y: y, color: faint)
         }
@@ -476,7 +481,6 @@ final class KeifuCardsView: NSView {
         bounds.fill()
         let dark = NSColor.labelColor
         let mid = NSColor.secondaryLabelColor
-        let titleAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 15, weight: .bold), .foregroundColor: dark]
         let labelAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 13, weight: .semibold), .foregroundColor: dark]
         let subAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 10.5), .foregroundColor: mid]
         let para = NSMutableParagraphStyle()
@@ -484,11 +488,7 @@ final class KeifuCardsView: NSView {
         var labelA = labelAttrs; labelA[.paragraphStyle] = para
         var subA = subAttrs; subA[.paragraphStyle] = para
 
-        (title as NSString).draw(at: NSPoint(x: Self.margin, y: Self.margin - 6), withAttributes: titleAttrs)
-        if let note = note {
-            let noteAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 10.5), .foregroundColor: mid]
-            (note as NSString).draw(at: NSPoint(x: Self.margin, y: Self.margin + 16), withAttributes: noteAttrs)
-        }
+        KeifuChartView.drawHeading(title: title, note: note, margin: Self.margin, width: bounds.width)
         let startY = Self.margin + Self.titleH
         for (i, n) in nodes.enumerated() {
             let col = CGFloat(i % Int(Self.cols))
