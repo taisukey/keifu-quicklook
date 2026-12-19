@@ -1,5 +1,8 @@
 # Keifu QuickLook
 
+<p align="center"><img src="docs/images/app-icon.png" alt="Keifu QuickLook app icon" width="128"></p>
+
+
 - Quick Look preview for [keifu](https://github.com/taisukey/keifu) lineage files on macOS
 - Select a `.keifu.json` file in Finder, press Space, and see the lineage — no app to open
 - Three faces, switched in the panel: **Chart** (lineage graph) · **Table** (nodes and edges) · **Cards** (one card per node)
