@@ -17,6 +17,10 @@
 - Move `KeifuQuickLook.app` to `~/Applications` and launch it once
 - If the preview does not appear: System Settings → General → Login Items & Extensions → Quick Look → enable **Keifu QuickLook**
 
+## Try it
+
+- Build and install (below), then press Space on `examples/sample.keifu.json` in Finder
+
 ## Build
 
 ```sh

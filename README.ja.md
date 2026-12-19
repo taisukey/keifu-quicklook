@@ -17,6 +17,10 @@
 - `KeifuQuickLook.app` を `~/Applications` へ置き、1回起動する
 - プレビューが出ない場合： システム設定 → 一般 → ログイン項目と拡張機能 → Quick Look で **Keifu QuickLook** を有効にする
 
+## 試す
+
+- ビルドして導入し（下記）、Finder で `examples/sample.keifu.json` にスペースキーを押す
+
 ## ビルド
 
 ```sh
