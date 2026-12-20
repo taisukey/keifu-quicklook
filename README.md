@@ -27,7 +27,8 @@
 
 ## Install
 
-- Download a release build (when available), or build it yourself (below)
+- With Homebrew: `brew install --cask taisukey/tap/keifu-quicklook`
+- Or download a release build, or build it yourself (below)
 - Move `KeifuQuickLook.app` to `~/Applications` and launch it once
 - If the preview does not appear: System Settings → General → Login Items & Extensions → Quick Look → enable **Keifu QuickLook**
 

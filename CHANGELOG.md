@@ -1,11 +1,10 @@
 # Changelog
 
-Notable changes to Keifu QuickLook, newest first. No version has been
-tagged yet, so the first entry records the first public state
-(2026-12-19) under Unreleased.
+Notable changes to Keifu QuickLook, newest first.
 
-## Unreleased
+## 1.0.0 — 2026-12-21
 
+- First tagged release (the app was first published on 2026-12-19), also distributed via Homebrew — see the README.
 - Quick Look preview for `.keifu.json` files in Finder: select the
   file, press Space, and see the lineage — no app to open.
 - Three faces, switched in the panel: Chart (the lineage graph),
