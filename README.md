@@ -72,8 +72,8 @@
 - [keifu-mcp](https://github.com/taisukey/keifu-mcp) — MCP, for agents to ask the lineage
 - [ohgi](https://github.com/taisukey/ohgi) — sunburst / icicle views of the same trees
 - [holon](https://github.com/taisukey/holon) — tree exploration where every part can become the whole
+- [chatmap](https://github.com/taisukey/chatmap) — a skill that maps chat threads
 - keifu-quicklook — Quick Look in Finder, to glance (this repository)
-- One grammar. Many small tools. The data passes between them unchanged.
 
 ## License
 

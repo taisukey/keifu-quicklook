@@ -72,8 +72,8 @@
 - [keifu-mcp](https://github.com/taisukey/keifu-mcp) — MCP、エージェントが系譜へ質問するため
 - [ohgi](https://github.com/taisukey/ohgi) — 同じ木のサンバースト／アイシクル表示
 - [holon](https://github.com/taisukey/holon) — どの部品も全体にして潜れるツリー探索
+- [chatmap](https://github.com/taisukey/chatmap) — チャットのスレッドを地図にするスキル
 - keifu-quicklook — Finder の Quick Look、ひと目で見るため（この置き場所）
-- 文法は1つ。道具は小さく、それぞれ1つの仕事。データはそのまま渡ります。
 
 ## ライセンス
 
