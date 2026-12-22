@@ -2,7 +2,7 @@
 
 Notable changes to Keifu QuickLook, newest first.
 
-## Unreleased
+## 1.1.0 — 2026-12-22
 
 - Colour as a code, never decoration. In the Chart, every edge
   now carries a qty badge so the three qty states read at a
