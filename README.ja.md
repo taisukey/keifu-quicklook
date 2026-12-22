@@ -71,6 +71,7 @@
 - [keifu-3d](https://github.com/taisukey/keifu-3d) — 3D、眺めるため
 - [keifu-tui](https://github.com/taisukey/keifu-tui) — ターミナル、シェルから確かめるため
 - [keifu-mcp](https://github.com/taisukey/keifu-mcp) — MCP、エージェントが系譜へ質問するため
+- [keifu-balloon](https://github.com/taisukey/keifu-balloon) — 吹き出しの表現層、流すため
 - [ohgi](https://github.com/taisukey/ohgi) — 同じ木のサンバースト／アイシクル表示
 - [holon](https://github.com/taisukey/holon) — どの部品も全体にして潜れるツリー探索
 - [chatmap](https://github.com/taisukey/chatmap) — チャットのスレッドを地図にするスキル
