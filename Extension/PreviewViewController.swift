@@ -96,7 +96,7 @@ class PreviewViewController: NSViewController, QLPreviewingController {
 
     // MARK: - plain JSON: show the file's own text (the system view for JSON)
 
-    private func installText(_ text: String) {
+    private func installText(_ text: String, attributed: NSAttributedString? = nil) {
         let scroll = NSScrollView(frame: NSRect(x: 0, y: 0, width: 720, height: 520))
         scroll.autoresizingMask = [.width, .height]
         scroll.hasVerticalScroller = true
@@ -108,10 +108,99 @@ class PreviewViewController: NSViewController, QLPreviewingController {
         tv.maxSize = NSSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
         tv.textContainer?.widthTracksTextView = true
         tv.font = NSFont.monospacedSystemFont(ofSize: 11, weight: .regular)
-        tv.string = text
+        if let attributed = attributed {
+            tv.textStorage?.setAttributedString(attributed)
+        } else {
+            tv.string = text
+        }
         scroll.documentView = tv
         self.textView = tv
         install(scroll)
+    }
+
+    // MARK: - JSON syntax colouring for the text face
+
+    // The text face is where raw data is read, so JSON there gets
+    // syntax colours (colour pass 2026-12-22, the quicklooks
+    // hand): keys in blue, strings in red, numbers and the
+    // true / false / null literals in purple. A line that states
+    // a "missing" key is washed thin vermillion, so the eye
+    // matches the chart face's missing code. Colouring is capped:
+    // past the cap the file shows plain, exactly as before.
+    private static let highlightCap = 200_000
+
+    private func highlightedJSON(_ text: String) -> NSAttributedString? {
+        guard text.count <= Self.highlightCap else { return nil }
+        let trimmed = text.drop(while: { $0 == " " || $0 == "\n" || $0 == "\r" || $0 == "\t" })
+        guard trimmed.first == "{" || trimmed.first == "[" else { return nil }
+        let ns = text as NSString
+        let len = ns.length
+        let result = NSMutableAttributedString(string: text, attributes: [
+            .font: NSFont.monospacedSystemFont(ofSize: 11, weight: .regular),
+            .foregroundColor: NSColor.labelColor,
+        ])
+        func isDigit(_ u: unichar) -> Bool { u >= 48 && u <= 57 }
+        var i = 0
+        while i < len {
+            let u = ns.character(at: i)
+            if u == 34 { // "
+                var j = i + 1
+                while j < len {
+                    let v = ns.character(at: j)
+                    if v == 92 { j += 2; continue } // backslash escape
+                    if v == 34 { j += 1; break }
+                    j += 1
+                }
+                let end = min(j, len)
+                // A string followed by ':' is a key.
+                var k = end
+                while k < len {
+                    let w = ns.character(at: k)
+                    if w == 32 || w == 9 || w == 10 || w == 13 { k += 1 } else { break }
+                }
+                let isKey = k < len && ns.character(at: k) == 58 // :
+                result.addAttribute(.foregroundColor,
+                                    value: isKey ? KeifuChartView.syntaxKeyColor : KeifuChartView.syntaxStringColor,
+                                    range: NSRange(location: i, length: end - i))
+                i = end
+            } else if u == 45 || isDigit(u) { // '-' or a digit: a number
+                var j = i + 1
+                while j < len {
+                    let v = ns.character(at: j)
+                    if isDigit(v) || v == 46 || v == 101 || v == 69 || v == 43 || v == 45 { j += 1 } else { break }
+                }
+                result.addAttribute(.foregroundColor, value: KeifuChartView.syntaxNumberColor,
+                                    range: NSRange(location: i, length: j - i))
+                i = j
+            } else if u >= 97 && u <= 122 { // a literal word
+                var j = i
+                while j < len {
+                    let v = ns.character(at: j)
+                    if v >= 97 && v <= 122 { j += 1 } else { break }
+                }
+                let word = ns.substring(with: NSRange(location: i, length: j - i))
+                if word == "true" || word == "false" || word == "null" {
+                    result.addAttribute(.foregroundColor, value: KeifuChartView.syntaxNumberColor,
+                                        range: NSRange(location: i, length: j - i))
+                }
+                i = j
+            } else {
+                i += 1
+            }
+        }
+        // Wash the lines that state a "missing" key.
+        var lineStart = 0
+        while lineStart < len {
+            let lineRange = ns.lineRange(for: NSRange(location: lineStart, length: 0))
+            if ns.substring(with: lineRange).contains("\"missing\"") {
+                result.addAttribute(.backgroundColor,
+                                    value: KeifuChartView.missingColor.withAlphaComponent(0.08),
+                                    range: lineRange)
+            }
+            if lineRange.upperBound <= lineStart { break }
+            lineStart = lineRange.upperBound
+        }
+        return result
     }
 
     private func showText(data: Data, truncated: Bool, name: String) {
@@ -121,7 +210,7 @@ class PreviewViewController: NSViewController, QLPreviewingController {
             ?? String(data: data, encoding: .utf16)
             ?? String(decoding: data, as: UTF8.self)
         if truncated { text += "\n…" }
-        installText(text)
+        installText(text, attributed: highlightedJSON(text))
         debugLog("text view: \(name) (\(data.count) bytes)")
     }
 

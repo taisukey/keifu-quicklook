@@ -13,12 +13,22 @@ import Cocoa
 // edges {from, to, qty, label, missing}.
 // - qty is coerced to a finite number at the door; a value that does
 //   not coerce is dropped from the edge (core records it in issues()).
-//   qty absent / null means "not stated": the core chart draws no
-//   label for it, and none for qty 0 or 1 either; only qty > 1 is
-//   drawn as "xN". An edge label is drawn when present.
+// - Colour is a code, never decoration (colour pass 2026-12-22):
+//   every edge carries exactly one qty badge so the three qty
+//   states read at a glance — a stated qty as "×N" in indigo
+//   (any stated value, 0 and 1 included), an unstated qty as a
+//   grey "×1" (unstated is read as 1), and the missing-qty
+//   grammar as "×? <reason>" in vermillion on a dashed edge,
+//   with the destination node's frame in vermillion too. This
+//   deliberately diverges from the core chart, which draws no
+//   badge for qty 0 / 1 / unstated: on a reading surface the
+//   three states must be distinguishable, and the colour is
+//   what tells them apart. An edge label is drawn when the edge
+//   states neither qty nor missing.
 // - an edge with a non-null `missing` marker carries the
-//   missing-qty grammar ("not known yet"); it is drawn as "x?" so
-//   unknown never passes as a plain edge.
+//   missing-qty grammar ("not known yet"); a string value is the
+//   reason (unpriced / unweighed / unknown) and is drawn with
+//   the badge, so unknown never passes as a plain edge.
 // Layout: longest-path depth from the roots, one column per depth,
 // children ordered near their parents. Edges are cubic curves with
 // an arrowhead at the child end.
@@ -39,6 +49,7 @@ final class KeifuChartView: NSView {
         let to: String
         let qty: Double?
         let missing: Bool
+        let missingReason: String?
         let label: String?
     }
     struct Parsed {
@@ -56,8 +67,29 @@ final class KeifuChartView: NSView {
     private let note: String?
     private let nodes: [Node]
     private let edges: [Edge]
+    private let missingTargets: Set<String>
     private var frames: [String: NSRect] = [:]
     private let contentSize: NSSize
+
+    // The colour code (2026-12-22): indigo = qty stated, grey =
+    // qty unstated (read as 1), vermillion = missing. The hues
+    // are fixed per appearance — a dark panel gets the brighter
+    // variant of the same hue, because the light-panel indigo
+    // sinks into a dark background (measured in the render
+    // harness). The reading faces reuse the same hues for
+    // syntax: key blue, string red, number purple (the
+    // quicklooks hand).
+    private static func codeColor(light: (CGFloat, CGFloat, CGFloat), dark: (CGFloat, CGFloat, CGFloat)) -> NSColor {
+        NSColor(name: nil) { appearance in
+            let c = appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? dark : light
+            return NSColor(srgbRed: c.0, green: c.1, blue: c.2, alpha: 1)
+        }
+    }
+    static let qtyStatedColor = codeColor(light: (0x33 / 255, 0x52 / 255, 0x6e / 255), dark: (0.56, 0.69, 0.86))
+    static let missingColor = codeColor(light: (0xbc / 255, 0x3f / 255, 0x21 / 255), dark: (0.92, 0.45, 0.32))
+    static let syntaxKeyColor = codeColor(light: (0.16, 0.44, 0.75), dark: (0.40, 0.65, 0.95))
+    static let syntaxStringColor = codeColor(light: (0.78, 0.22, 0.20), dark: (0.95, 0.45, 0.42))
+    static let syntaxNumberColor = codeColor(light: (0.55, 0.30, 0.70), dark: (0.75, 0.55, 0.90))
 
     private static let boxW: CGFloat = 168
     private static let boxH: CGFloat = 46
@@ -74,17 +106,26 @@ final class KeifuChartView: NSView {
         return String(q)
     }
 
-    // The one label an edge carries in the chart face, following the
-    // core chart: missing first, then qty > 1, then the edge label.
-    static func edgeBadge(_ e: Edge) -> String? {
-        if e.missing { return "x?" }
-        if let q = e.qty, q > 1 { return "x" + formatQty(q) }
+    // The one badge an edge carries, with the colour that codes
+    // its qty state: missing first, then a stated qty, then the
+    // edge label, then the grey "×1" of an unstated qty.
+    static func edgeBadgeStyle(_ e: Edge) -> (text: String, color: NSColor) {
+        if e.missing {
+            if let r = e.missingReason, !r.isEmpty { return ("×? " + r, missingColor) }
+            return ("×?", missingColor)
+        }
+        if let q = e.qty { return ("×" + formatQty(q), qtyStatedColor) }
         if let l = e.label, !l.isEmpty {
             // A hostile label must not become a panel-wide banner.
             let flat = l.replacingOccurrences(of: "\n", with: " ")
-            return flat.count > 48 ? String(flat.prefix(48)) + "…" : flat
+            let text = flat.count > 48 ? String(flat.prefix(48)) + "…" : flat
+            return (text, NSColor.secondaryLabelColor)
         }
-        return nil
+        return ("×1", NSColor.secondaryLabelColor)
+    }
+
+    static func edgeBadge(_ e: Edge) -> String? {
+        edgeBadgeStyle(e).text
     }
 
     // Shared parse for all faces (chart / table / cards).
@@ -134,9 +175,16 @@ final class KeifuChartView: NSView {
                 // value as the marker (keifu.js: c.missing != null),
                 // so false / 0 / "" count as markers here too.
                 let missing = e["missing"] != nil && !(e["missing"] is NSNull)
+                // A string value is the reason; keep it badge-sized
+                // like the edge label (flattened, capped).
+                var missingReason: String? = nil
+                if missing, let s = e["missing"] as? String, !s.isEmpty {
+                    let flat = s.replacingOccurrences(of: "\n", with: " ")
+                    missingReason = flat.count > 48 ? String(flat.prefix(48)) + "…" : flat
+                }
                 let label = (e["label"] as? String).flatMap { $0.isEmpty ? nil : $0 }
                 if edges.count < maxEdges {
-                    edges.append(Edge(from: f, to: t, qty: qty, missing: missing, label: label))
+                    edges.append(Edge(from: f, to: t, qty: qty, missing: missing, missingReason: missingReason, label: label))
                 }
             }
         }
@@ -153,6 +201,9 @@ final class KeifuChartView: NSView {
         self.note = note
         self.nodes = nodes
         self.edges = edges
+        var mt = Set<String>()
+        for e in edges where e.missing { mt.insert(e.to) }
+        self.missingTargets = mt
 
         // Depth = longest path from a root, by bounded relaxation.
         // (Recursion over parent chains could overflow the stack on
@@ -239,7 +290,9 @@ final class KeifuChartView: NSView {
 
         Self.drawHeading(title: title, note: note, margin: Self.margin, width: bounds.width)
 
-        // Edges under the boxes.
+        // Edges under the boxes. A missing edge is dashed
+        // vermillion; every other edge stays tertiary grey —
+        // the colour is the qty code, not decoration.
         let edgeColor = NSColor.tertiaryLabelColor
         for e in edges {
             guard let pf = frames[e.from], let cf = frames[e.to] else { continue }
@@ -251,8 +304,10 @@ final class KeifuChartView: NSView {
             path.curve(to: end,
                        controlPoint1: NSPoint(x: start.x + dx, y: start.y),
                        controlPoint2: NSPoint(x: end.x - dx, y: end.y))
-            edgeColor.setStroke()
+            let strokeColor = e.missing ? Self.missingColor : edgeColor
+            strokeColor.setStroke()
             path.lineWidth = 1.2
+            if e.missing { path.setLineDash([4, 3], count: 2, phase: 0) }
             path.stroke()
             // Arrowhead at the child end, pointing +x.
             let ah = NSBezierPath()
@@ -260,22 +315,21 @@ final class KeifuChartView: NSView {
             ah.line(to: NSPoint(x: end.x - 8, y: end.y - 4))
             ah.line(to: NSPoint(x: end.x - 8, y: end.y + 4))
             ah.close()
-            edgeColor.setFill()
+            strokeColor.setFill()
             ah.fill()
-            if let badge = Self.edgeBadge(e) {
-                let s = badge as NSString
-                let attrs: [NSAttributedString.Key: Any] = [
-                    .font: NSFont.systemFont(ofSize: 11),
-                    .foregroundColor: NSColor.secondaryLabelColor,
-                ]
-                let size = s.size(withAttributes: attrs)
-                let mid = NSPoint(x: (start.x + end.x) / 2 - size.width / 2,
-                                  y: (start.y + end.y) / 2 - size.height - 3)
-                NSColor.textBackgroundColor.setFill()
-                NSRect(origin: NSPoint(x: mid.x - 2, y: mid.y - 1),
-                       size: NSSize(width: size.width + 4, height: size.height + 2)).fill()
-                s.draw(at: mid, withAttributes: attrs)
-            }
+            let badge = Self.edgeBadgeStyle(e)
+            let s = badge.text as NSString
+            let attrs: [NSAttributedString.Key: Any] = [
+                .font: NSFont.systemFont(ofSize: 11, weight: e.missing ? .semibold : .regular),
+                .foregroundColor: badge.color,
+            ]
+            let size = s.size(withAttributes: attrs)
+            let mid = NSPoint(x: (start.x + end.x) / 2 - size.width / 2,
+                              y: (start.y + end.y) / 2 - size.height - 3)
+            NSColor.textBackgroundColor.setFill()
+            NSRect(origin: NSPoint(x: mid.x - 2, y: mid.y - 1),
+                   size: NSSize(width: size.width + 4, height: size.height + 2)).fill()
+            s.draw(at: mid, withAttributes: attrs)
         }
 
         // Node boxes.
@@ -297,13 +351,22 @@ final class KeifuChartView: NSView {
             let box = NSBezierPath(roundedRect: f, xRadius: 8, yRadius: 8)
             if n.kind == "assembly" {
                 NSColor.controlAccentColor.withAlphaComponent(0.12).setFill()
-                NSColor.controlAccentColor.withAlphaComponent(0.65).setStroke()
             } else {
                 NSColor.controlBackgroundColor.setFill()
-                NSColor.separatorColor.setStroke()
             }
             box.fill()
-            box.lineWidth = 1
+            // A node a missing edge points at gets a vermillion
+            // frame: the eye lands on what is not yet known.
+            if missingTargets.contains(n.id) {
+                KeifuChartView.missingColor.setStroke()
+                box.lineWidth = 1.4
+            } else if n.kind == "assembly" {
+                NSColor.controlAccentColor.withAlphaComponent(0.65).setStroke()
+                box.lineWidth = 1
+            } else {
+                NSColor.separatorColor.setStroke()
+                box.lineWidth = 1
+            }
             box.stroke()
             let textRect = NSRect(x: f.minX + 8, y: f.minY, width: f.width - 16, height: f.height)
             if n.kind.isEmpty {
@@ -388,7 +451,13 @@ final class KeifuTableView: NSView {
         let headAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 10.5, weight: .semibold), .foregroundColor: mid]
         let cellAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 12.5), .foregroundColor: dark]
         let subAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 11.5), .foregroundColor: mid]
-        let monoAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.monospacedSystemFont(ofSize: 11.5, weight: .regular), .foregroundColor: mid]
+        // Reading-face colours (2026-12-22): the id is the key
+        // other rows refer to, so it takes the syntax key blue;
+        // the qty cell carries the chart's colour code.
+        let idAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.monospacedSystemFont(ofSize: 11.5, weight: .regular), .foregroundColor: KeifuChartView.syntaxKeyColor]
+        let qtyStatedAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 12.5), .foregroundColor: KeifuChartView.qtyStatedColor]
+        let qtyUnstatedAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 12.5), .foregroundColor: mid]
+        let qtyMissingAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 12.5, weight: .semibold), .foregroundColor: KeifuChartView.missingColor]
 
         KeifuChartView.drawHeading(title: title, note: note, margin: Self.margin, width: Self.width)
         let x1 = Self.width - Self.margin
@@ -405,17 +474,20 @@ final class KeifuTableView: NSView {
         for n in nodes {
             text(n.label, x: Self.margin, y: y + 4, w: 230, attrs: cellAttrs)
             text(n.kind, x: Self.margin + 246, y: y + 5, w: 130, attrs: subAttrs)
-            text(n.id, x: Self.margin + 392, y: y + 5, w: 250, attrs: monoAttrs)
+            text(n.id, x: Self.margin + 392, y: y + 5, w: 250, attrs: idAttrs)
             y += Self.rowH
             line(x0: Self.margin, x1: x1, y: y, color: faint)
         }
 
         y += 16
         // Edges section. Columns: From | To | Qty | Label (endpoints
-        // shown by label). Qty cell: a number as stated, "?" for the
-        // missing-qty grammar, blank when the edge states no qty
-        // (core behaviour). The edge label gets its own column so
-        // this face drops no field the chart face shows.
+        // shown by label). Qty cell carries the colour code: a
+        // stated number in indigo, "?" in vermillion for the
+        // missing-qty grammar (its row washed thin vermillion so
+        // the eye matches the chart), and a grey "1" when the edge
+        // states no qty (unstated is read as 1). The edge label
+        // gets its own column so this face drops no field the
+        // chart face shows.
         ("Edges (\(edges.count))" as NSString).draw(at: NSPoint(x: Self.margin, y: y), withAttributes: sectionAttrs)
         y += Self.sectionHeadH
         text("FROM", x: Self.margin, y: y, w: 190, attrs: headAttrs)
@@ -425,10 +497,22 @@ final class KeifuTableView: NSView {
         y += Self.colHeadH
         line(x0: Self.margin, x1: x1, y: y, color: mid, width: 1)
         for e in edges {
-            let qtyText = e.missing ? "?" : (e.qty.map { KeifuChartView.formatQty($0) } ?? "")
+            if e.missing {
+                KeifuChartView.missingColor.withAlphaComponent(0.08).setFill()
+                NSRect(x: Self.margin, y: y, width: x1 - Self.margin, height: Self.rowH).fill()
+            }
+            let qtyText: String
+            let qtyAttrs: [NSAttributedString.Key: Any]
+            if e.missing {
+                qtyText = "?"; qtyAttrs = qtyMissingAttrs
+            } else if let q = e.qty {
+                qtyText = KeifuChartView.formatQty(q); qtyAttrs = qtyStatedAttrs
+            } else {
+                qtyText = "1"; qtyAttrs = qtyUnstatedAttrs
+            }
             text(labelOf[e.from] ?? e.from, x: Self.margin, y: y + 4, w: 190, attrs: cellAttrs)
             text(labelOf[e.to] ?? e.to, x: Self.margin + 206, y: y + 4, w: 190, attrs: cellAttrs)
-            text(qtyText, x: Self.margin + 412, y: y + 4, w: 50, attrs: cellAttrs)
+            text(qtyText, x: Self.margin + 412, y: y + 4, w: 50, attrs: qtyAttrs)
             text(e.label ?? "", x: Self.margin + 478, y: y + 5, w: 170, attrs: subAttrs)
             y += Self.rowH
             line(x0: Self.margin, x1: x1, y: y, color: faint)
@@ -445,6 +529,7 @@ final class KeifuCardsView: NSView {
     private let nodes: [KeifuChartView.Node]
     private let inCount: [String: Int]
     private let outCount: [String: Int]
+    private let missingInCount: [String: Int]
     private let contentSize: NSSize
 
     private static let margin: CGFloat = 24
@@ -461,9 +546,14 @@ final class KeifuCardsView: NSView {
         self.nodes = nodes
         var inc: [String: Int] = [:]
         var outc: [String: Int] = [:]
-        for e in edges { outc[e.from, default: 0] += 1; inc[e.to, default: 0] += 1 }
+        var minc: [String: Int] = [:]
+        for e in edges {
+            outc[e.from, default: 0] += 1; inc[e.to, default: 0] += 1
+            if e.missing { minc[e.to, default: 0] += 1 }
+        }
         self.inCount = inc
         self.outCount = outc
+        self.missingInCount = minc
         let rows = max(1, Int(ceil(Double(nodes.count) / Double(Self.cols))))
         let w = Self.margin * 2 + Self.cols * Self.cardW + (Self.cols - 1) * Self.gapX
         let h = Self.margin + Self.titleH + CGFloat(rows) * Self.cardH + CGFloat(rows - 1) * Self.gapY + Self.margin
@@ -499,22 +589,53 @@ final class KeifuCardsView: NSView {
             let box = NSBezierPath(roundedRect: f, xRadius: 8, yRadius: 8)
             if n.kind == "assembly" {
                 NSColor.controlAccentColor.withAlphaComponent(0.12).setFill()
-                NSColor.controlAccentColor.withAlphaComponent(0.65).setStroke()
             } else {
                 NSColor.controlBackgroundColor.setFill()
-                NSColor.separatorColor.setStroke()
             }
             box.fill()
-            box.lineWidth = 1
+            // Same code as the chart: a card a missing edge points
+            // at gets a vermillion frame and a "×?" mark.
+            let hasMissing = (missingInCount[n.id] ?? 0) > 0
+            if hasMissing {
+                KeifuChartView.missingColor.setStroke()
+                box.lineWidth = 1.4
+            } else if n.kind == "assembly" {
+                NSColor.controlAccentColor.withAlphaComponent(0.65).setStroke()
+                box.lineWidth = 1
+            } else {
+                NSColor.separatorColor.setStroke()
+                box.lineWidth = 1
+            }
             box.stroke()
             let inner = NSRect(x: f.minX + 10, y: f.minY, width: f.width - 20, height: f.height)
             (n.label as NSString).draw(in: NSRect(x: inner.minX, y: f.minY + 9, width: inner.width, height: 17), withAttributes: labelA)
-            let second = n.kind.isEmpty ? n.id : "\(n.kind) · \(n.id)"
-            (second as NSString).draw(in: NSRect(x: inner.minX, y: f.minY + 28, width: inner.width, height: 14), withAttributes: subA)
+            if hasMissing {
+                let badgeAttrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 11, weight: .semibold), .foregroundColor: KeifuChartView.missingColor]
+                ("×?" as NSString).draw(in: NSRect(x: f.maxX - 34, y: f.minY + 10, width: 24, height: 14), withAttributes: badgeAttrs)
+            }
+            // Second line: kind in grey, the id in the syntax key
+            // blue (it is the key edges refer to). Third line: the
+            // counts, numbers in the syntax number purple.
+            let second = NSMutableAttributedString()
+            if !n.kind.isEmpty {
+                second.append(NSAttributedString(string: n.kind + " · ", attributes: subA))
+            }
+            var idA = subA; idA[.foregroundColor] = KeifuChartView.syntaxKeyColor
+            second.append(NSAttributedString(string: n.id, attributes: idA))
+            second.draw(in: NSRect(x: inner.minX, y: f.minY + 28, width: inner.width, height: 14))
             let inc = inCount[n.id] ?? 0
             let outc = outCount[n.id] ?? 0
-            let third = (inc == 0 && outc == 0) ? "no edges" : "in \(inc) · out \(outc)"
-            (third as NSString).draw(in: NSRect(x: inner.minX, y: f.minY + 54, width: inner.width, height: 14), withAttributes: subA)
+            if inc == 0 && outc == 0 {
+                ("no edges" as NSString).draw(in: NSRect(x: inner.minX, y: f.minY + 54, width: inner.width, height: 14), withAttributes: subA)
+            } else {
+                var numA = subA; numA[.foregroundColor] = KeifuChartView.syntaxNumberColor
+                let third = NSMutableAttributedString()
+                third.append(NSAttributedString(string: "in ", attributes: subA))
+                third.append(NSAttributedString(string: "\(inc)", attributes: numA))
+                third.append(NSAttributedString(string: " · out ", attributes: subA))
+                third.append(NSAttributedString(string: "\(outc)", attributes: numA))
+                third.draw(in: NSRect(x: inner.minX, y: f.minY + 54, width: inner.width, height: 14))
+            }
         }
     }
 }

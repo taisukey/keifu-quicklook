@@ -2,6 +2,29 @@
 
 Notable changes to Keifu QuickLook, newest first.
 
+## Unreleased
+
+- Colour as a code, never decoration. In the Chart, every edge
+  now carries a qty badge so the three qty states read at a
+  glance: a stated qty as `×N` in indigo (any stated value,
+  0 and 1 included), an unstated qty as a grey `×1` (unstated
+  is read as 1), and the missing-qty grammar as `×? <reason>`
+  in vermillion on a dashed edge, with the destination node's
+  frame in vermillion too. This deliberately diverges from the
+  core chart, which draws no badge for qty 0 / 1 / unstated.
+  Hues are fixed per appearance (brighter variants on a dark
+  panel).
+- Table: the qty cell carries the same code (indigo stated,
+  grey `1` unstated, vermillion `?` missing with its row washed
+  thin vermillion), and node ids are drawn in the syntax key
+  blue. Cards: ids in key blue, edge counts with numbers in
+  purple, and a card a missing edge points at gets a
+  vermillion frame and a `×?` mark.
+- The plain-text face now syntax-colours JSON (keys blue,
+  strings red, numbers and literals purple) and washes a line
+  that states a `missing` key thin vermillion. Files past
+  200,000 characters show plain, as before.
+
 ## 1.0.0 — 2026-12-21
 
 - First tagged release (the app was first published on 2026-12-19), also distributed via Homebrew — see the README.
