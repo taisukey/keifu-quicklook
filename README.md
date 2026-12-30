@@ -81,3 +81,4 @@
 ## License
 
 - MIT — see [LICENSE](LICENSE)
+- Maintained by [Studio Tico](https://studiotico.com/)

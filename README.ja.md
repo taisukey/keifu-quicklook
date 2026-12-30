@@ -81,3 +81,4 @@
 ## ライセンス
 
 - MIT — [LICENSE](LICENSE) を参照
+- 保守は [Studio Tico](https://studiotico.com/) が行っています
